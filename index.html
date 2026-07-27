@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superior Precast Concrete - Tank Data Template Sheet Generator</title>
+    <style>
+        :root {
+            --spc-green: #007A33;
+            --border-color: #000000;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            color: #000;
+        }
+
+        /* WEB CONTROLS (Hidden when printing) */
+        .no-print {
+            background: #ffffff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            margin-bottom: 25px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        select, input, button {
+            padding: 8px 12px;
+            font-size: 14px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        select { font-weight: bold; background: #fff; cursor: pointer; }
+
+        .btn-print {
+            background-color: var(--spc-green);
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-print:hover { background-color: #005a25; }
+
+        /* CENTERED TEMPLATE LAYOUT (NO OUTER BORDER LINE) */
+        .template-page {
+            background: white;
+            width: 8.5in;
+            margin: 0 auto;
+            padding: 0.5in 0.4in;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+            border: none !important; /* OUTER BORDER REMOVED */
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .template-header {
+            font-weight: bold;
+            font-size: 15px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            font-size: 12px;
+        }
+
+        table.excel-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        table.excel-table th, table.excel-table td {
+            border: 1px solid var(--border-color);
+            padding: 5px 8px;
+            vertical-align: middle;
+        }
+
+        table.excel-table td.label-cell {
+            background-color: #ffffff;
+            font-weight: bold;
+            width: 45%;
+        }
+
+        table.excel-table td.value-cell {
+            background-color: #ffffff;
+        }
+
+        .value-cell input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 11px;
+            font-weight: normal;
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .value-cell input:focus {
+            outline: 1px solid var(--spc-green);
+            background: #eef7f2;
+        }
+
+        .disclaimer-list {
+            margin-top: 12px;
+            padding-left: 18px;
+            font-size: 10px;
+            line-height: 1.45;
+            color: #111;
+        }
+
+        .disclaimer-list li {
+            margin-bottom: 5px;
+        }
+
+        /* PRINT STYLES - CENTERED ON PAGE, NO OUTER BORDER */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .template-page {
+                box-shadow: none !important;
+                border: none !important; /* NO BORDER ON PRINT */
+                width: 100%;
+                margin: 0 auto;
+                padding: 0.5in 0.2in;
+                page-break-inside: avoid;
+            }
+
+            .value-cell input {
+                border: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- WEB CONTROLS & MODEL SELECTOR -->
+<div class="no-print">
+    <h2 style="margin:0 0 10px 0; color:var(--spc-green);">Superior Precast Concrete - Tank Template Generator</h2>
+    <p style="margin:0 0 15px 0; font-size:13px; color:#555;">
+        Select a tank model to populate the official Excel Data Template format. Edit values directly if needed, then print/save to PDF.
+    </p>
+    <div class="control-group">
+        <label for="tankSelect"><strong>Select Tank Model:</strong></label>
+        <select id="tankSelect" onchange="loadTankData(this.value)">
+            <!-- Populated via Javascript -->
+        </select>
+        <button class="btn-print" onclick="window.print()">🖨️ Print / Save PDF Template</button>
+    </div>
+</div>
+
+<!-- SINGLE PAGE TEMPLATE OUTPUT -->
+<div class="template-page" id="printableArea">
+    <!-- LLC REMOVED FROM NAME -->
+    <div class="template-header">
+        <span>SUPERIOR PRECAST CONCRETE</span>
+        <span id="displayModelTitle">Superior Tank Model: 750</span>
+    </div>
+
+    <div class="template-grid">
+        <!-- LEFT COLUMN: DIMENSIONS & CAPACITIES -->
+        <div>
+            <table class="excel-table">
+                <tr>
+                    <td class="label-cell">Superior Tank Model</td>
+                    <td class="value-cell"><input type="text" id="cell_model" value="750"></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Actual Capacity</td>
+                    <td class="value-cell"><input type="text" id="cell_capacity" value="765-gallons"></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Gallons Per Inch</td>
+                    <td class="value-cell"><input type="text" id="cell_gpi_note" value="17.0"></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Lid Thickness</td>
+                    <td class="value-cell"><input type="text" id="cell_lid" value='6"'></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Wall Thickness</td>
+                    <td class="value-cell"><input type="text" id="cell_wall" value='3"'></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Bottom Thickness</td>
+                    <td class="value-cell"><input type="text" id="cell_bottom" value='3"'></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Height</td>
+                    <td class="value-cell"><input type="text" id="cell_height" value='62"'></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Length</td>
+                    <td class="value-cell"><input type="text" id="cell_length" value='79"'></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Width</td>
+                    <td class="value-cell"><input type="text" id="cell_width" value='66"'></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Below Inlet</td>
+                    <td class="value-cell"><input type="text" id="cell_belowInlet" value='50"'></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Liquid Level</td>
+                    <td class="value-cell"><input type="text" id="cell_liquidLevel" value='48"'></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Gallons Per Inch</td>
+                    <td class="value-cell"><input type="text" id="cell_stateGpi" value="In the State approval table"></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Approximate Weight</td>
+                    <td class="value-cell"><input type="text" id="cell_weight" value="7,528 lbs"></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- RIGHT COLUMN: STANDARDS & DISCLAIMERS -->
+        <div>
+            <table class="excel-table">
+                <tr>
+                    <td class="label-cell">Inlet and Outlet</td>
+                    <td class="value-cell"><input type="text" id="cell_inlet" value="Conforming to ASTM C1644"></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Sealant</td>
+                    <td class="value-cell"><input type="text" id="cell_sealant" value="Conforming to ASTM C990"></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Baffle / Filter Locations</td>
+                    <td class="value-cell"><input type="text" id="cell_baffle" value="Verified by client"></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Load Design</td>
+                    <td class="value-cell"><input type="text" id="cell_load" value='96" unsaturated soil'></td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Tank Use</td>
+                    <td class="value-cell"><input type="text" id="cell_use" value="In the State approvals"></td>
+                </tr>
+            </table>
+
+            <ol class="disclaimer-list">
+                <li>Superior Precast Concrete (SPC) tanks are produced to meet or exceed ASTM C1227 standards.</li>
+                <li>Requirements deviating from typical designs or exceeding specifications shall be communicated to SPC.</li>
+                <li>Client shall ensure tank installation conforms to regulation and industry best practice.</li>
+                <li>SPC documentation shall be understood by purchaser and their licensed professional engineer.</li>
+                <li>Uneven backfilling, large rocks, frozen material, construction debris, excessive compaction, equipment, etc. may create damaging point loads or lateral pressure.</li>
+                <li>Traffic rated and custom tanks are available upon request.</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<script>
+// Master Dataset with 1, 2, and 3-Compartment Models
+const tankCatalog = {
+    // 1-Compartment Models
+    "320": { comp: 1, cap: "320-gallons", gpi: "8.0", lid: '4"', wall: '3"', bot: '3"', h: '58"', l: '50"', w: '50"', belowInlet: '46.5"', liquid: '43"', weight: "3,800 lbs" },
+    "600": { comp: 1, cap: "624-gallons", gpi: "14.7", lid: '6"', wall: '3"', bot: '3"', h: '60"', l: '79"', w: '57.5"', belowInlet: '47"', liquid: '42"', weight: "6,711 lbs" },
+    "LP650": { comp: 1, cap: "662-gallons", gpi: "17.7", lid: '5"', wall: '3"', bot: '3"', h: '53"', l: '81"', w: '65"', belowInlet: '42"', liquid: '37"', weight: "6,696 lbs" },
+    "750": { comp: 1, cap: "766-gallons", gpi: "17.0", lid: '6"', wall: '3"', bot: '3"', h: '62"', l: '66"', w: '79"', belowInlet: '50"', liquid: '45"', weight: "7,528 lbs" },
+    "LP750": { comp: 1, cap: "773-gallons", gpi: "25.8", lid: '6"', wall: '3"', bot: '5"', h: '50"', l: '102"', w: '73"', belowInlet: '37"', liquid: '30"', weight: "10,072 lbs" },
+    "LP940": { comp: 1, cap: "942-gallons", gpi: "26.2", lid: '6"', wall: '3"', bot: '5"', h: '57"', l: '102"', w: '74"', belowInlet: '43"', liquid: '36"', weight: "10,789 lbs" },
+    "1000": { comp: 1, cap: "1025-gallons", gpi: "24.4", lid: '6"', wall: '3"', bot: '3"', h: '60"', l: '89.5"', w: '79"', belowInlet: '47"', liquid: '42"', weight: "9,495 lbs" },
+    "LP1000": { comp: 1, cap: "1005-gallons", gpi: "27.1", lid: '5"', wall: '3"', bot: '3"', h: '53"', l: '95"', w: '81"', belowInlet: '42"', liquid: '37"', weight: "9,055 lbs" },
+    "1250": { comp: 1, cap: "1267-gallons", gpi: "28.1", lid: '6"', wall: '3"', bot: '3"', h: '62"', l: '103"', w: '79"', belowInlet: '50"', liquid: '45"', weight: "10,775 lbs" },
+    "LP1250": { comp: 1, cap: "1280-gallons", gpi: "42.7", lid: '6"', wall: '3"', bot: '5"', h: '50"', l: '115"', w: '102"', belowInlet: '37"', liquid: '30"', weight: "14,925 lbs" },
+    "1420": { comp: 1, cap: "1421-gallons", gpi: "40.6", lid: '6"', wall: '3"', bot: '3"', h: '52"', l: '143"', w: '79"', belowInlet: '40"', liquid: '35"', weight: "12,500 lbs" },
+    "1700": { comp: 1, cap: "1705-gallons", gpi: "40.6", lid: '6"', wall: '3"', bot: '3"', h: '60"', l: '143"', w: '79"', belowInlet: '47"', liquid: '42"', weight: "14,148 lbs" },
+
+    // 2-Compartment Models
+    "1000/600": { comp: 2, cap: "1031 / 624-gallons", gpi: "24.54 / 14.85", lid: '6"', wall: '3"', bot: '3"', h: '60"', l: '143"', w: '79"', belowInlet: '47"', liquid: '42"', weight: "15,044 lbs" },
+    "1250/750": { comp: 2, cap: "1273 / 772-gallons", gpi: "28.28 / 17.15", lid: '6"', wall: '3"', bot: '3"', h: '62"', l: '165"', w: '79"', belowInlet: '50"', liquid: '45"', weight: "17,451 lbs" },
+    "850/520": { comp: 2, cap: "859 / 520-gallons", gpi: "24.55 / 14.86", lid: '6"', wall: '3"', bot: '3"', h: '52"', l: '143"', w: '79"', belowInlet: '40"', liquid: '35"', weight: "14,500 lbs" },
+    "670/300": { comp: 2, cap: "671 / 302-gallons", gpi: "15.98 / 7.19", lid: '6"', wall: '3"', bot: '3"', h: '60"', l: '89.5"', w: '79"', belowInlet: '47"', liquid: '42"', weight: "9,800 lbs" },
+    "LP1570/510": { comp: 2, cap: "1572 / 517-gallons", gpi: "50.71 / 16.68", lid: '5"', wall: '3"', bot: '4"', h: '49"', l: '184"', w: '102"', belowInlet: '37"', liquid: '31"', weight: "24,000 lbs" },
+
+    // 3-Compartment Models
+    "1600 (3-Comp Custom)": { comp: 3, cap: "800 / 400 / 400-gallons", gpi: "19.0 / 9.5 / 9.5", lid: '6"', wall: '3"', bot: '3"', h: '60"', l: '156"', w: '81"', belowInlet: '47"', liquid: '42"', weight: "16,500 lbs" },
+    "2000 (3-Comp Custom)": { comp: 3, cap: "1000 / 500 / 500-gallons", gpi: "22.2 / 11.1 / 11.1", lid: '6"', wall: '3"', bot: '3"', h: '62"', l: '175"', w: '81"', belowInlet: '50"', liquid: '45"', weight: "19,200 lbs" },
+    "3000 (3-Comp Custom)": { comp: 3, cap: "1500 / 750 / 750-gallons", gpi: "33.3 / 16.6 / 16.6", lid: '6"', wall: '3"', bot: '5"', h: '64"', l: '184"', w: '102"', belowInlet: '50"', liquid: '45"', weight: "25,500 lbs" }
+};
+
+// Populate Selector Box
+function initSelector() {
+    const select = document.getElementById("tankSelect");
+    for (let key in tankCatalog) {
+        let opt = document.createElement("option");
+        opt.value = key;
+        opt.innerText = `${key} (${tankCatalog[key].comp}-Compartment)`;
+        select.appendChild(opt);
+    }
+    loadTankData("1600 (3-Comp Custom)"); // Default selection
+}
+
+// Load dynamic data into the template table
+function loadTankData(modelKey) {
+    const data = tankCatalog[modelKey];
+    if (!data) return;
+
+    document.getElementById("displayModelTitle").innerText = `Superior Tank Model: ${modelKey}`;
+    document.getElementById("cell_model").value = modelKey;
+    document.getElementById("cell_capacity").value = data.cap;
+    document.getElementById("cell_gpi_note").value = data.gpi;
+    document.getElementById("cell_lid").value = data.lid;
+    document.getElementById("cell_wall").value = data.wall;
+    document.getElementById("cell_bottom").value = data.bot;
+    document.getElementById("cell_height").value = data.h;
+    document.getElementById("cell_length").value = data.l;
+    document.getElementById("cell_width").value = data.w;
+    document.getElementById("cell_belowInlet").value = data.belowInlet;
+    document.getElementById("cell_liquidLevel").value = data.liquid;
+    document.getElementById("cell_weight").value = data.weight;
+}
+
+window.onload = initSelector;
+</script>
+
+</body>
+</html>
